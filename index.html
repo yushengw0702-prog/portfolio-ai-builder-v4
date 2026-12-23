@@ -226,6 +226,10 @@
   .thumb:hover .cap{opacity:1}
   /* video tiles */
   .thumb.vid{width:320px;background:#0e0e12}
+  .thumb.vid.wide{align-self:center;width:min(100%,380px);height:auto;aspect-ratio:16/9}
+  .thumb.vid.wide img{object-fit:contain;opacity:.8}
+  .thumb.vid.wide .play,.thumb.vid.wide .prov{text-shadow:0 1px 4px rgba(0,0,0,.9)}
+  .thumb.vid.wide .ring{background:rgba(0,0,0,.38)}
   .thumb.vid img{width:100%;height:100%;object-fit:cover;opacity:.62}
   .thumb.vid video.preview-video{width:100%;height:100%;display:block;object-fit:cover;opacity:.86}
   .thumb.vid .play{
@@ -451,35 +455,30 @@ const DECK = [
     sub:"产品负责人 / 苹果 · 腾讯 全国奖项",
     intro:"大学期间以产品负责人身份参与的一组 AR/VR/MR 交互项目，多次获苹果移动应用创新赛、腾讯高校游戏创意大赛全国奖。以下为代表作，均可点击跳转高清视频演示。",
     groups:[
-      { name:"遗韵拓新 · 非遗 AR 互动绘本", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1601875889&bvid=BV1N2421K72q&cid=1470845971&page=1", poster:A+"arvr/yiyun-1.jpg"}, images:[
+      { name:"遗韵拓新 · 非遗 AR 互动绘本", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1601875889&bvid=BV1N2421K72q&cid=1470845971&page=1", poster:A+"arvr/yiyun-video.png", wide:true}, images:[
         {type:"img", src:A+"arvr/yiyun-1.jpg", cap:"遗韵拓新 · 非遗 AR"},
         {type:"img", src:A+"arvr/yiyun-2.jpg", cap:"遗韵拓新"},
         {type:"img", src:A+"arvr/yiyun-3.jpg", cap:"遗韵拓新"}
       ]},
-      { name:"玄池墨趣 · AR 书法体验", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1751802429&bvid=BV1Bx421C76b&cid=1470843258&page=1", poster:A+"arvr/xuanchi-1.jpg"}, images:[
+      { name:"玄池墨趣 · AR 书法体验", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1751802429&bvid=BV1Bx421C76b&cid=1470843258&page=1", poster:A+"arvr/xuanchi-video.png", wide:true}, images:[
         {type:"img", src:A+"arvr/xuanchi-1.jpg", cap:"玄池墨趣 · AR 书法"},
         {type:"img", src:A+"arvr/xuanchi-2.jpg", cap:"玄池墨趣"},
         {type:"img", src:A+"arvr/xuanchi-3.jpg", cap:"玄池墨趣"}
       ]},
-      { name:"绘影拓新 · AIGC + AR 感知美育平台", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1101960946&bvid=BV1Cw4m1R7CH&cid=1470600221&page=1", poster:A+"arvr/huiying-1.jpg"}, images:[
+      { name:"绘影拓新 · AIGC + AR 感知美育平台", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1101960946&bvid=BV1Cw4m1R7CH&cid=1470600221&page=1", poster:A+"arvr/huiying-video.png", wide:true}, images:[
         {type:"img", src:A+"arvr/huiying-1.jpg", cap:"绘影拓新 · AIGC+AR"},
         {type:"img", src:A+"arvr/huiying-2.jpg", cap:"绘影拓新"},
         {type:"img", src:A+"arvr/huiying-3.jpg", cap:"绘影拓新"}
       ]},
-      { name:"寻字 · 基于手势识别的 VR 场景交互游戏", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1851946935&bvid=BV1Hp421U7Rh&cid=1470947518&page=1", poster:A+"arvr/xunzi-1.jpg"}, images:[
+      { name:"寻字 · 基于手势识别的 VR 场景交互游戏", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1851946935&bvid=BV1Hp421U7Rh&cid=1470947518&page=1", poster:A+"arvr/xunzi-video.png", wide:true}, images:[
         {type:"img", src:A+"arvr/xunzi-1.jpg", cap:"寻字 · 手势识别 VR"},
         {type:"img", src:A+"arvr/xunzi-2.jpg", cap:"寻字"},
         {type:"img", src:A+"arvr/xunzi-3.jpg", cap:"寻字"}
       ]},
-      { name:"寻音筑梦师 · MR 儿童音乐启蒙游戏", video:{provider:"Vimeo", src:"https://player.vimeo.com/video/957057821?app_id=122963&byline=1&badge=0&portrait=0&title=1", poster:A+"arvr/xunyin-1.jpg"}, images:[
+      { name:"寻音筑梦师 · MR 儿童音乐启蒙游戏", video:{provider:"Vimeo", src:"https://player.vimeo.com/video/957057821?app_id=122963&byline=1&badge=0&portrait=0&title=1", poster:A+"arvr/xunyin-video.png", wide:true}, images:[
         {type:"img", src:A+"arvr/xunyin-1.jpg", cap:"寻音筑梦师 · MR"},
         {type:"img", src:A+"arvr/xunyin-2.jpg", cap:"寻音筑梦师"},
         {type:"img", src:A+"arvr/xunyin-3.jpg", cap:"寻音筑梦师"}
-      ]},
-      { name:"绘梦 · 儿童绘画 AIGC", images:[
-        {type:"img", src:A+"arvr/huimeng-1.jpg", cap:"绘梦 · 儿童绘画 AIGC"},
-        {type:"img", src:A+"arvr/huimeng-2.jpg", cap:"绘梦"},
-        {type:"img", src:A+"arvr/huimeng-3.jpg", cap:"绘梦"}
       ]},
       { name:"荣誉 · 全国奖项", images:[
         {type:"img", src:A+"awards/tencent.jpg", cap:"2022 腾讯高校游戏创意制作大赛 · 优胜奖"},
@@ -535,7 +534,7 @@ function thumbHTML(m, gi, mi){
       ? `<video class="preview-video autoplay-preview" src="${m.src}" poster="${thumbSrc(m.poster)}" muted loop playsinline preload="none" aria-label="${m.label} 自动播放预览"></video>`
       : `<img src="${thumbSrc(m.poster)}" loading="lazy" decoding="async" alt="">`;
     const label = m.autoplayPreview ? "自动播放预览 · 点击查看完整视频" : (m.label||"播放视频");
-    return `<div class="thumb vid" data-g="${gi}" data-m="${mi}">
+    return `<div class="thumb vid${m.wide?" wide":""}" data-g="${gi}" data-m="${mi}">
       ${preview}${prov}
       <div class="play"><div class="ring"></div><div class="vlab">${label}</div></div>
     </div>`;
