@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>王予晟 · AI Builder 作品集 · 第四版</title>
+<title>王予晟 · AI Builder 与视觉艺术作品集 · 第四版</title>
 <style>
   :root{
     --paper:#F6F6F3;
@@ -241,6 +241,42 @@
   .thumb.vid .play .vlab{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
   .thumb.vid .prov{position:absolute;top:10px;left:12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#c9cfff;text-transform:uppercase}
 
+  .poster-strip{gap:16px;align-items:stretch}
+  .poster-card{flex:0 0 226px;scroll-snap-align:start}
+  .poster-card.wide{flex-basis:360px}
+  .poster-card.gallery{flex-basis:600px}
+  .poster-images{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;height:270px}
+  .poster-images.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .poster-images.five{grid-template-columns:1.2fr 1.2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+  .poster-images.five .thumb:nth-child(1){grid-column:1;grid-row:1 / 3}
+  .poster-images.five .thumb:nth-child(2){grid-column:2;grid-row:1 / 3}
+  .poster-images.five .thumb:nth-child(3){grid-column:3 / 5;grid-row:1}
+  .poster-images.five .thumb:nth-child(4){grid-column:3;grid-row:2}
+  .poster-images.five .thumb:nth-child(5){grid-column:4;grid-row:2}
+  .poster-card .thumb{width:100%;height:100%;min-width:0;background:#fff}
+  .poster-card .thumb img{width:100%;height:100%;object-fit:contain}
+  .poster-images.five .thumb:nth-child(n+3) img{object-fit:cover}
+  .poster-copy{padding:11px 2px 2px}
+  .poster-copy h5{font-size:13px;font-weight:600;line-height:1.4}
+  .poster-copy p{font-size:11px;line-height:1.55;color:var(--muted);margin-top:5px}
+  .exhibit-strip .thumb{height:190px}
+
+  .map-block{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px clamp(16px,2.4vw,30px)}
+  .map-block .mh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  .map-block .mh h4{font-size:16px;font-weight:600}
+  .map-block .mh p{font-size:12.5px;color:var(--muted);max-width:50ch}
+  .map-canvas{position:relative;width:100%;max-width:960px;margin:0 auto}
+  .map-canvas img.world{width:100%;display:block;opacity:.9}
+  .map-key{display:none}
+  .flag{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%)}
+  .flag i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block;box-shadow:0 0 0 4px var(--accent-wash);animation:pulse 2.6s infinite}
+  .flag b{
+    position:absolute;left:50%;top:-6px;transform:translate(calc(-50% + var(--lx,0px)),calc(-100% + var(--ly,0px)));
+    white-space:nowrap;font-size:10.5px;font-weight:600;color:var(--ink);background:var(--card);
+    border:1px solid var(--line-strong);border-radius:6px;padding:2px 6px;box-shadow:0 6px 14px -8px rgba(0,0,0,.4)
+  }
+  @keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent-wash)}70%{box-shadow:0 0 0 9px rgba(37,64,255,0)}100%{box-shadow:0 0 0 0 rgba(37,64,255,0)}}
+
   /* closing */
   .closing{min-height:calc(100svh - 194px);display:flex;flex-direction:column;justify-content:center}
   .closing h2{max-width:100%;font-size:clamp(34px,5.4vw,68px);line-height:1.12;font-weight:640}
@@ -287,6 +323,8 @@
     .cover-index-grid{gap:14px 12px}
     .cover-index-link{font-size:12.5px}
     .award-list{grid-template-columns:1fr}
+    .flag b{display:none}
+    .map-key{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:12px;color:var(--muted);font-size:11px}
   }
   @media(max-width:360px){
     .cover-title-main{font-size:38px}
@@ -326,16 +364,37 @@ const THUMB_RATIOS = {"arvr/hero-1.jpg":1.7978,"arvr/hero-2.jpg":1.8147,"arvr/hu
 const thumbRatio = src => THUMB_RATIOS[src.slice(A.length)] || 4/3;
 Object.assign(THUMB_RATIOS, {
   "ai-education/user-research-01.webp":0.75,
-  "ai-education/user-research-02.webp":0.75
+  "ai-education/user-research-02.webp":0.75,
+  "arvr/yiyun-ppt.png":2.0154,
+  "arvr/yiyun-award-ppt.png":1.9962,
+  "arvr/xuanchi-ppt.png":2.0261,
+  "arvr/huiying-award-ppt.png":3.8127,
+  "arvr/xunyin-ppt.png":2.0067,
+  "arvr/huiying-ppt.png":1.9690,
+  "interactive/harmonious-ppt.png":1.7622,
+  "interactive/moheng-ppt.png":2.0163
 });
 const COVER_IMAGES = [
   {src:A+"intro/carousel-02.webp", alt:"首页轮播图片 01"},
   {src:A+"intro/carousel-04.webp", alt:"首页轮播图片 02"},
-  {src:A+"intro/portrait.webp", alt:"设计共创现场 · 王予晟"},
-  {src:A+"intro/carousel-01.webp", alt:"首页轮播图片 04"},
-  {src:A+"intro/carousel-03.webp", alt:"首页轮播图片 05"},
-  {src:A+"intro/carousel-05.webp", alt:"首页轮播图片 06"},
-  {src:A+"intro/carousel-06.webp", alt:"首页轮播图片 07"}
+  {src:A+"intro/carousel-01.webp", alt:"首页轮播图片 03"},
+  {src:A+"intro/carousel-03.webp", alt:"首页轮播图片 04"},
+  {src:A+"intro/carousel-05.webp", alt:"首页轮播图片 05"},
+  {src:A+"intro/carousel-06.webp", alt:"首页轮播图片 06"}
+];
+const VISUAL_POSTERS = [
+  {images:[A+"visual/poster-that-is-enough-original.jpg"], cap:"《That Is Enough》", note:"墨西哥国际海报双年展 · 数字经济主题"},
+  {images:[A+"visual/poster-metal-jazz-original.jpg"], cap:"《Metal Jazz》", note:"斯洛伐克特纳瓦国际海报三年展 · 入选 / 2023 波兰卢布林国际海报双年展 · 入选"},
+  {images:[A+"visual/poster-turtle-original.png"], cap:"《塑料龟》", note:"2022 台湾国际学生创意设计大赛 · 佳作奖 / 俄罗斯金龟设计大赛 · 金奖"},
+  {images:[A+"visual/poster-jin-penguin.png",A+"visual/poster-jin-polar-bear.png"], cap:"《烬》", note:"2022 温州国际设计双年展 · 金奖 / 英国自然气候创造挑战 · TOP20 / 布拉格虚拟双年展 · 入选", layout:"wide"},
+  {images:[A+"visual/poster-tonggen-original.jpg"], cap:"《同根·同源·同理心》", note:"希腊国际海报比赛 · 全球 TOP30 / 迪拜国际当代海报设计展 · 入选 / 两岸新锐华灿奖华北赛区 · 一等奖"},
+  {images:[A+"visual/poster-content-context-01.jpg",A+"visual/poster-content-context-02.jpg",A+"visual/poster-content-context-book.jpg",A+"visual/poster-content-context-detail-01.jpg",A+"visual/poster-content-context-detail-02.jpg"], cap:"《内容·脉络》", note:"首届孔子文化创意设计大赛 · 银奖 / “清廉天津”主题招贴征集 · 二等奖 / 河北省公益广告大赛 · 优秀奖", layout:"gallery"}
+];
+const VISUAL_EXHIBITIONS = [
+  {src:A+"visual/exhibition-01.jpg", cap:"希腊克里特岛印刷博物馆 · 展出现场"},
+  {src:A+"visual/exhibition-02.jpg", cap:"迪拜艾巴沙怡沙大酒店 · 展出现场"},
+  {src:A+"visual/exhibition-03.jpg", cap:"韩国国际海报双年展 · 展出现场"},
+  {src:A+"visual/exhibition-04.jpg", cap:"深圳 CEEC LOFT D · 展出现场"}
 ];
 /* ---------------- DECK DATA ---------------- */
 const DECK = [
@@ -369,45 +428,17 @@ const DECK = [
     ]},
 
   { type:"project", kind:"重点项目 · AI Builder", index:"02",
-    cover:A+"ai-education/show-1.jpg",
-    title:"点猫科技（编程猫） · 深圳｜AI Agent + NFC 儿童创造力硬件",
+    cover:A+"ai-education/user-research-01.webp",
+    title:"EdTech独角兽 · 深圳｜AI Agent + NFC 儿童创造力硬件",
     sub:"场景定义 / AI Agent · NFC 软硬联动 / 功能原型",
-    intro:"在点猫科技（编程猫）创新业务部，我参与探索面向儿童创造力的 AI 产品：孩子「拍一拍 / 画一画」，AI Agent 将内容识别并生成可交互小游戏，再结合 NFC 实体卡片连接数字内容与实体触点。项目重点是把用户场景转化为可测试的 AI 功能原型。",
+    intro:"在EdTech独角兽创新业务部，我参与探索面向儿童创造力的 AI 产品：孩子「拍一拍 / 画一画」，AI Agent 将内容识别并生成可交互小游戏，再结合 NFC 实体卡片连接数字内容与实体触点。项目重点是把用户场景转化为可测试的 AI 功能原型。",
     method:["需求调研：儿童创作场景与痛点","AI 功能场景定义","生成效果测试集设计","NFC 软硬件交互","用户教育与原型验证"],
     media:[
       {type:"img", src:A+"ai-education/user-research-01.webp", cap:"儿童创作场景 · 实地观察"},
-      {type:"img", src:A+"ai-education/user-research-02.webp", cap:"儿童创作场景 · 共创体验"},
-      {type:"img", src:A+"ai-education/ui-1.jpg", cap:"产品界面 · 创作流"},
-      {type:"img", src:A+"ai-education/ui-2.jpg", cap:"产品界面 · 生成结果"},
-      {type:"img", src:A+"ai-education/ui-3.jpg", cap:"产品界面 · 游戏化"},
-      {type:"img", src:A+"ai-education/ui-4.jpg", cap:"产品界面"},
-      {type:"img", src:A+"ai-education/card-1.jpg", cap:"NFC 实体卡片"},
-      {type:"img", src:A+"ai-education/card-2.jpg", cap:"NFC 实体卡片"},
-      {type:"img", src:A+"ai-education/card-3.jpg", cap:"NFC 实体卡片"},
-      {type:"img", src:A+"ai-education/show-1.jpg", cap:"实体展示"},
-      {type:"img", src:A+"ai-education/show-2.jpg", cap:"实体展示"},
-      {type:"img", src:A+"ai-education/process-still.jpg", cap:"儿童使用过程"},
-      {type:"video-local", src:A+"ai-education/demo1.mp4", poster:A+"ai-education/ui-1.jpg", label:"演示 01 · 拍一拍生成", cap:"儿童创造力产品 · 交互演示 01"},
-      {type:"video-local", src:A+"ai-education/demo2.mp4", poster:A+"ai-education/ui-2.jpg", label:"演示 02 · 画一画", cap:"儿童创造力产品 · 交互演示 02"},
-      {type:"video-local", src:A+"ai-education/demo3.mp4", poster:A+"ai-education/ui-3.jpg", label:"演示 03 · 可交互游戏", cap:"儿童创造力产品 · 交互演示 03"}
+      {type:"img", src:A+"ai-education/user-research-02.webp", cap:"儿童创作场景 · 共创体验"}
     ]},
 
-  { type:"project", kind:"重点项目 · 智能可穿戴", index:"03",
-    cover:A+"wearable1/board-1.jpg",
-    title:"BLISSHABIT · BFRBs 行为干预可穿戴",
-    sub:"需求洞察 / 智能硬件原型 / 体验迭代",
-    intro:"面向拔毛癖、抠皮等身体聚焦重复行为（BFRBs）的智能可穿戴配饰。完整走通「用户调研 → 行为洞察 → 硬件原型 → 可用性迭代测试」闭环；关键设计判断是把医疗设备做成时尚配饰、弱化医疗感，用情绪价值与差异化人群切入。",
-    method:["用户场景与痛点调研","人群调研 + 肌肉刺激对照实验","提醒-感知-干预闭环","原型可用性测试与迭代"],
-    media:[
-      {type:"img", src:A+"wearable1/board-1.jpg", cap:"BLISSHABIT · 项目概览"},
-      {type:"img", src:A+"wearable1/board-2.jpg", cap:"用户研究 / 行为洞察"},
-      {type:"img", src:A+"wearable1/board-3.jpg", cap:"概念与设计组件"},
-      {type:"img", src:A+"wearable1/board-4.jpg", cap:"硬件原型"},
-      {type:"img", src:A+"wearable1/board-5.jpg", cap:"佩戴与交互"},
-      {type:"img", src:A+"wearable1/board-6.jpg", cap:"最终概念"}
-    ]},
-
-  { type:"project", kind:"核心项目 · 智能硬件", index:"04",
+  { type:"project", kind:"核心项目 · 智能硬件", index:"03",
     cover:A+"bci/scene-1.jpg",
     title:"非侵入式脑机（B轮）· 杭州｜VR 青少年心理干预",
     sub:"非侵入式脑机 + AI 策略 / 场景洞察 / 产品定义",
@@ -431,6 +462,49 @@ const DECK = [
       ]}
     ]},
 
+  { type:"project", kind:"整合展示 · 全国获奖", index:"04",
+    cover:A+"arvr/xunzi-2.jpg",
+    title:"AR / VR / MR 教育与文创（整合）",
+    sub:"产品负责人 / 苹果 · 腾讯 全国奖项",
+    intro:"大学期间以产品负责人身份参与的一组 AR/VR/MR 交互项目，多次获苹果移动应用创新赛、腾讯高校游戏创意大赛全国奖。以下为代表作，均可点击跳转高清视频演示。",
+    groups:[
+      { name:"遗韵拓新 · 非遗 AR 互动绘本", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1601875889&bvid=BV1N2421K72q&cid=1470845971&page=1", poster:A+"arvr/yiyun-video.png", wide:true}, images:[
+        {type:"img", src:A+"arvr/yiyun-ppt.png", cap:"遗韵拓新 · 原始项目展示"},
+        {type:"img", src:A+"arvr/yiyun-1.jpg", cap:"遗韵拓新 · 非遗 AR"},
+        {type:"img", src:A+"arvr/yiyun-2.jpg", cap:"遗韵拓新"},
+        {type:"img", src:A+"arvr/yiyun-3.jpg", cap:"遗韵拓新"}
+      ]},
+      { name:"玄池墨趣 · AR 书法体验", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1751802429&bvid=BV1Bx421C76b&cid=1470843258&page=1", poster:A+"arvr/xuanchi-video.png", wide:true}, images:[
+        {type:"img", src:A+"arvr/xuanchi-ppt.png", cap:"玄池墨趣 · 原始项目展示"},
+        {type:"img", src:A+"arvr/xuanchi-1.jpg", cap:"玄池墨趣 · AR 书法"},
+        {type:"img", src:A+"arvr/xuanchi-2.jpg", cap:"玄池墨趣"},
+        {type:"img", src:A+"arvr/xuanchi-3.jpg", cap:"玄池墨趣"}
+      ]},
+      { name:"绘影拓新 · AIGC + AR 感知美育平台", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1101960946&bvid=BV1Cw4m1R7CH&cid=1470600221&page=1", poster:A+"arvr/huiying-video.png", wide:true}, images:[
+        {type:"img", src:A+"arvr/huiying-ppt.png", cap:"绘影拓新 · 原始项目展示"},
+        {type:"img", src:A+"arvr/huiying-1.jpg", cap:"绘影拓新 · AIGC+AR"},
+        {type:"img", src:A+"arvr/huiying-2.jpg", cap:"绘影拓新"},
+        {type:"img", src:A+"arvr/huiying-3.jpg", cap:"绘影拓新"}
+      ]},
+      { name:"寻字 · 基于手势识别的 VR 场景交互游戏", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1851946935&bvid=BV1Hp421U7Rh&cid=1470947518&page=1", poster:A+"arvr/xunzi-video.png", wide:true}, images:[
+        {type:"img", src:A+"arvr/xunzi-1.jpg", cap:"寻字 · 手势识别 VR"},
+        {type:"img", src:A+"arvr/xunzi-2.jpg", cap:"寻字"},
+        {type:"img", src:A+"arvr/xunzi-3.jpg", cap:"寻字"}
+      ]},
+      { name:"寻音筑梦师 · MR 儿童音乐启蒙游戏", video:{provider:"Vimeo", src:"https://player.vimeo.com/video/957057821?app_id=122963&byline=1&badge=0&portrait=0&title=1", poster:A+"arvr/xunyin-video.png", wide:true}, images:[
+        {type:"img", src:A+"arvr/xunyin-ppt.png", cap:"寻音筑梦师 · 原始项目展示"},
+        {type:"img", src:A+"arvr/xunyin-1.jpg", cap:"寻音筑梦师 · MR"},
+        {type:"img", src:A+"arvr/xunyin-2.jpg", cap:"寻音筑梦师"},
+        {type:"img", src:A+"arvr/xunyin-3.jpg", cap:"寻音筑梦师"}
+      ]},
+      { name:"荣誉 · 全国奖项", images:[
+        {type:"img", src:A+"arvr/yiyun-award-ppt.png", cap:"腾讯高校游戏创意制作大赛 · PPT 原始展示"},
+        {type:"img", src:A+"arvr/huiying-award-ppt.png", cap:"苹果 × 浙大移动应用创新赛 · PPT 原始展示"},
+        {type:"img", src:A+"awards/tencent.jpg", cap:"2022 腾讯高校游戏创意制作大赛 · 优胜奖"},
+        {type:"img", src:A+"awards/apple.jpg", cap:"2023 苹果 × 浙大 移动应用创新赛 · 全国二等奖"}
+      ]}
+    ]},
+
   { type:"project", kind:"核心项目 · 智能可穿戴", index:"05",
     cover:A+"echo-guard-slides/slide-01.png",
     title:"Echo Guard · 高速运动感知增强背带",
@@ -449,41 +523,19 @@ const DECK = [
       {type:"img", src:A+"echo-guard-slides/slide-09.png", cap:"09 · 使用场景"}
     ]},
 
-  { type:"project", kind:"整合展示 · 全国获奖", index:"06",
-    cover:A+"arvr/xunzi-2.jpg",
-    title:"AR / VR / MR 教育与文创（整合）",
-    sub:"产品负责人 / 苹果 · 腾讯 全国奖项",
-    intro:"大学期间以产品负责人身份参与的一组 AR/VR/MR 交互项目，多次获苹果移动应用创新赛、腾讯高校游戏创意大赛全国奖。以下为代表作，均可点击跳转高清视频演示。",
-    groups:[
-      { name:"遗韵拓新 · 非遗 AR 互动绘本", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1601875889&bvid=BV1N2421K72q&cid=1470845971&page=1", poster:A+"arvr/yiyun-video.png", wide:true}, images:[
-        {type:"img", src:A+"arvr/yiyun-1.jpg", cap:"遗韵拓新 · 非遗 AR"},
-        {type:"img", src:A+"arvr/yiyun-2.jpg", cap:"遗韵拓新"},
-        {type:"img", src:A+"arvr/yiyun-3.jpg", cap:"遗韵拓新"}
-      ]},
-      { name:"玄池墨趣 · AR 书法体验", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1751802429&bvid=BV1Bx421C76b&cid=1470843258&page=1", poster:A+"arvr/xuanchi-video.png", wide:true}, images:[
-        {type:"img", src:A+"arvr/xuanchi-1.jpg", cap:"玄池墨趣 · AR 书法"},
-        {type:"img", src:A+"arvr/xuanchi-2.jpg", cap:"玄池墨趣"},
-        {type:"img", src:A+"arvr/xuanchi-3.jpg", cap:"玄池墨趣"}
-      ]},
-      { name:"绘影拓新 · AIGC + AR 感知美育平台", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1101960946&bvid=BV1Cw4m1R7CH&cid=1470600221&page=1", poster:A+"arvr/huiying-video.png", wide:true}, images:[
-        {type:"img", src:A+"arvr/huiying-1.jpg", cap:"绘影拓新 · AIGC+AR"},
-        {type:"img", src:A+"arvr/huiying-2.jpg", cap:"绘影拓新"},
-        {type:"img", src:A+"arvr/huiying-3.jpg", cap:"绘影拓新"}
-      ]},
-      { name:"寻字 · 基于手势识别的 VR 场景交互游戏", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=1851946935&bvid=BV1Hp421U7Rh&cid=1470947518&page=1", poster:A+"arvr/xunzi-video.png", wide:true}, images:[
-        {type:"img", src:A+"arvr/xunzi-1.jpg", cap:"寻字 · 手势识别 VR"},
-        {type:"img", src:A+"arvr/xunzi-2.jpg", cap:"寻字"},
-        {type:"img", src:A+"arvr/xunzi-3.jpg", cap:"寻字"}
-      ]},
-      { name:"寻音筑梦师 · MR 儿童音乐启蒙游戏", video:{provider:"Vimeo", src:"https://player.vimeo.com/video/957057821?app_id=122963&byline=1&badge=0&portrait=0&title=1", poster:A+"arvr/xunyin-video.png", wide:true}, images:[
-        {type:"img", src:A+"arvr/xunyin-1.jpg", cap:"寻音筑梦师 · MR"},
-        {type:"img", src:A+"arvr/xunyin-2.jpg", cap:"寻音筑梦师"},
-        {type:"img", src:A+"arvr/xunyin-3.jpg", cap:"寻音筑梦师"}
-      ]},
-      { name:"荣誉 · 全国奖项", images:[
-        {type:"img", src:A+"awards/tencent.jpg", cap:"2022 腾讯高校游戏创意制作大赛 · 优胜奖"},
-        {type:"img", src:A+"awards/apple.jpg", cap:"2023 苹果 × 浙大 移动应用创新赛 · 全国二等奖"}
-      ]}
+  { type:"project", kind:"重点项目 · 智能可穿戴", index:"06",
+    cover:A+"wearable1/board-1.jpg",
+    title:"BLISSHABIT · BFRBs 行为干预可穿戴",
+    sub:"需求洞察 / 智能硬件原型 / 体验迭代",
+    intro:"面向拔毛癖、抠皮等身体聚焦重复行为（BFRBs）的智能可穿戴配饰。完整走通「用户调研 → 行为洞察 → 硬件原型 → 可用性迭代测试」闭环；关键设计判断是把医疗设备做成时尚配饰、弱化医疗感，用情绪价值与差异化人群切入。",
+    method:["用户场景与痛点调研","人群调研 + 肌肉刺激对照实验","提醒-感知-干预闭环","原型可用性测试与迭代"],
+    media:[
+      {type:"img", src:A+"wearable1/board-1.jpg", cap:"BLISSHABIT · 项目概览"},
+      {type:"img", src:A+"wearable1/board-2.jpg", cap:"用户研究 / 行为洞察"},
+      {type:"img", src:A+"wearable1/board-3.jpg", cap:"概念与设计组件"},
+      {type:"img", src:A+"wearable1/board-4.jpg", cap:"硬件原型"},
+      {type:"img", src:A+"wearable1/board-5.jpg", cap:"佩戴与交互"},
+      {type:"img", src:A+"wearable1/board-6.jpg", cap:"最终概念"}
     ]},
 
   { type:"project", kind:"整合展示 · 交互装置", index:"07",
@@ -493,11 +545,13 @@ const DECK = [
     intro:"围绕公共空间中的互动行为与共同注意力，梳理参与者的场景和输入方式，设计可感知的光影反馈，并通过现场体验观察装置如何引导人与环境互动。",
     groups:[
       { name:"Harmonious · 城市公共空间交互装置", video:{provider:"Bilibili", src:"https://player.bilibili.com/player.html?aid=872695658&bvid=BV1zN4y197Li&cid=1244810668&page=1", poster:A+"interactive/harmonious-1.jpg"}, images:[
+        {type:"img", src:A+"interactive/harmonious-ppt.png", cap:"Harmonious · 原始项目展示"},
         {type:"img", src:A+"interactive/harmonious-1.jpg", cap:"Harmonious · 以北京凉亭为媒介"},
         {type:"img", src:A+"interactive/harmonious-2.jpg", cap:"Harmonious · 思考与概念"},
         {type:"img", src:A+"interactive/harmonious-3.jpg", cap:"Harmonious · 光影交互"}
       ]},
-      { name:"墨·衡 · 海报 + 交互装置", images:[
+      { name:"墨·衡 · 海报 + 交互装置", video:{type:"video-local", src:A+"interactive/moheng-demo.mp4", poster:A+"interactive/moheng-video-poster.png", label:"墨·衡 · 交互装置视频", cap:"墨·衡 · 交互装置现场视频", wide:true, autoplayPreview:true}, images:[
+        {type:"img", src:A+"interactive/moheng-ppt.png", cap:"墨·衡 · 原始项目展示"},
         {type:"img", src:A+"interactive/moheng-1.jpg", cap:"墨·衡 · 海报+交互装置"},
         {type:"img", src:A+"interactive/moheng-2.jpg", cap:"墨·衡"},
         {type:"img", src:A+"interactive/moheng-3.jpg", cap:"墨·衡"}
@@ -513,6 +567,7 @@ const DECK = [
         {type:"img", src:A+"interactive/luminous-05.jpg", cap:"数字交互装置 · 现场图"}
       ]}
     ]},
+  { type:"visual", cover:A+"visual/poster-jin-polar-bear.png" },
   { type:"contact" }
 ];
 
@@ -522,6 +577,7 @@ let slides = [];
 
 function titleOf(s){
   if(s.type==="cover") return "封面 · Cover";
+  if(s.type==="visual") return "视觉艺术 全球参展";
   if(s.type==="contact") return "联系 · Contact";
   return s.title;
 }
@@ -553,7 +609,7 @@ function buildProject(s){
 
   let stripHTML = groups.map((g,gi)=>{
     let items = [];
-    if(g.video){ items.push({...g.video, type:"video-embed", label:"高清视频演示", cap:g.name}); }
+    if(g.video){ items.push({...g.video, type:g.video.type||"video-embed", label:g.video.label||"高清视频演示", cap:g.video.cap||g.name}); }
     (g.images||[]).forEach(im=>items.push(im));
     const meta = g.meta ? `<p>${g.meta}</p>` : "";
     const desc = g.desc ? `<p class="group-desc">${g.desc}</p>` : "";
@@ -590,8 +646,8 @@ function buildCover(){
   const today = new Date();
   const age = today.getFullYear() - 2001 - (today.getMonth() < 6 ? 1 : 0);
   const coverDots = COVER_IMAGES.map((_,i)=>`<button class="cover-dot${i===0?" active":""}" data-cover-goto="${i}" aria-label="切换到封面图 ${i+1}"></button>`).join("");
-  const projectLinks = DECK.map((s,i)=>({s,i})).filter(({s})=>s.type==="project")
-    .map(({s,i})=>`<button class="cover-index-link" data-jump="${i}"><img class="cover-index-image" src="${thumbSrc(s.cover)}" loading="lazy" decoding="async" alt=""><span class="cover-index-label"><span class="n">${String(i).padStart(2,"0")}</span><span class="t">${titleOf(s)}</span></span></button>`).join("");
+  const projectLinks = DECK.map((s,i)=>({s,i})).filter(({s})=>s.type==="project"||s.type==="visual")
+    .map(({s,i})=>`<button class="cover-index-link" data-jump="${i}"><img class="cover-index-image" src="${s.type==="visual"?s.cover:thumbSrc(s.cover)}" loading="lazy" decoding="async" alt=""><span class="cover-index-label"><span class="n">${String(i).padStart(2,"0")}</span><span class="t">${titleOf(s)}</span></span></button>`).join("");
   const moreLinks = DECK.map((s,i)=>({s,i})).filter(({s})=>s.type==="contact")
     .map(({s,i})=>`<button data-jump="${i}">${titleOf(s)}</button>`).join("");
   return `<div class="wrap"><div class="cover">
@@ -600,7 +656,7 @@ function buildCover(){
       <h1><span class="cover-title-main"><em>X</em> Builder</span><span class="cover-title-line">探索 AI Native 体验</span><span class="cover-title-last">科技向善 · Well-Being</span></h1>
       <p class="cover-lead">从真实用户场景出发，探索 AI Native 交互与智能硬件。以需求洞察、原型测试和效果验收推动产品落地，同时衡量体验改善与商业价值。</p>
       <div class="cover-meta">
-        <div><span class="k">Now</span>点猫科技（编程猫） · 深圳 · 创新业务 AI 产品经理</div>
+        <div><span class="k">Now</span>EdTech独角兽 · 深圳 · 创新业务 AI 产品经理</div>
         <div><span class="k">Focus</span>AI Native · 智能硬件 · 体验验证 · 业务价值</div>
         <div><span class="k">Contact</span>yushengw0702@gmail.com</div>
       </div>
@@ -644,9 +700,9 @@ const AWARDS = [
 
 function buildHomeSections(){
   const exp = [
-    {l:"2025.10 - 至今",t:"点猫科技（编程猫） · 深圳 · 创新业务部 AI 产品经理",b:"面向儿童创造场景，参与 AI Agent 与智能硬件结合的功能定义、原型设计与体验验证。"},
-    {l:"2024.8 - 2025.8",t:"香港科技大学（广州）· 人机交互科研助理",b:"参与人机交互相关研究，关注用户、场景与交互体验之间的关系。"},
-    {l:"2023.9 - 2024.1",t:"百度巧舱商家智能体 · AI 产品助理 · 实习",b:"围绕商家智能体的用户场景、需求拆解与 AI 功能设计，关注能力与实际使用任务的匹配。"},
+    {l:"2025.10 - 至今",t:"EdTech独角兽 · 深圳 · 创新业务部 AI 产品经理",b:"面向儿童创造场景，参与 AI Agent 与智能硬件结合的功能定义、原型设计与体验验证。"},
+    {l:"2024.8 - 2025.8",t:"香港科技大学（广州）· 计算媒体与艺术学域· HCI ·科研助理",b:"参与人机交互相关研究，关注用户、场景与交互体验之间的关系。"},
+    {l:"2023.9 - 2024.1",t:"百度巧舱商家智能体 · AI 产品助理",b:"围绕商家智能体的用户场景、需求拆解与 AI 功能设计，关注能力与实际使用任务的匹配。"},
     {l:"2020 - 2024",t:"山东大学 · 产品设计（人机交互方向）· 本科",b:"围绕用户需求、交互流程与原型设计建立产品基础。"}
   ].map(e=>`<article class="tl-card"><span>${e.l}</span><h3>${e.t}</h3><p>${e.b}</p></article>`).join("");
   const caps = ["需求调研","AI 场景定义","测试集设计","AI 策略设计","交互设计","用户教育","功能效果验收","Badcase 分析","数据分析","智能硬件","数据与体验迭代"]
@@ -669,6 +725,47 @@ function buildHomeSections(){
       <div class="award-list">${awards}</div>
       <p class="award-note">……更多荣誉暂未列出，以上仅展示部分奖项。</p>
     </section>`;
+}
+
+const MARKERS = [
+  {label:"北美",x:22.2,y:25,lx:-10},{label:"墨西哥",x:21.7,y:37.2},{label:"牙买加",x:28.5,y:39.9},
+  {label:"英国",x:49.4,y:20,lx:-22},{label:"波兰",x:55.3,y:21.1,lx:12},{label:"斯洛伐克",x:55.5,y:22.9,lx:30,ly:10},
+  {label:"希腊",x:56.1,y:28.3,ly:12},{label:"俄罗斯·莫斯科",x:60.4,y:19,lx:12},{label:"迪拜",x:65.4,y:36,lx:-8},
+  {label:"韩国",x:85.5,y:29.7,lx:18},{label:"安徽",x:82.6,y:32.3,lx:-42},{label:"深圳",x:81.7,y:37.5,lx:-34},{label:"台湾",x:83.6,y:36.8,lx:16}
+];
+function buildVisual(){
+  let posterIndex = 0;
+  const thumbs = VISUAL_POSTERS.map(m=>{
+    const images = m.images.map((src,i)=>`<div class="thumb" data-g="0" data-m="${posterIndex++}"><img src="${src}" loading="lazy" decoding="async" alt="${m.cap}${m.images.length>1?` · ${i+1}`:""}"></div>`).join("");
+    return `<article class="poster-card${m.layout?" "+m.layout:""}"><div class="poster-images${m.images.length===2?" pair":m.images.length===5?" five":""}">${images}</div><div class="poster-copy"><h5>${m.cap}</h5><p>${m.note}</p></div></article>`;
+  }).join("");
+  const exhibits = VISUAL_EXHIBITIONS.map((m,mi)=>`<div class="thumb" style="aspect-ratio:${thumbRatio(m.src)}" data-g="1" data-m="${posterIndex+mi}"><img src="${thumbSrc(m.src)}" loading="lazy" decoding="async" alt="${m.cap}"><div class="cap">${m.cap}</div></div>`).join("");
+  const flags = MARKERS.map(m=>`<span class="flag" style="--x:${m.x}%;--y:${m.y}%;--lx:${(m.lx||0)}px;--ly:${(m.ly||0)}px"><i></i><b>${m.label}</b></span>`).join("");
+  return `<div class="wrap">
+    <div class="p-top"><div class="p-meta">
+      <div class="p-kind"><i></i>整合展示 · 全球参展视觉</div>
+      <div class="p-title">视觉艺术 全球参展</div>
+      <div class="p-sub">艺术创作兴趣 / 11 国参展 · 世界五大海报展之一银奖</div>
+      <p class="p-intro">出于对视觉艺术与海报创作的兴趣，我持续探索图像叙事与公共议题。作品在 11 个国家 / 地区参展、累计获奖 90+，含世界五大海报展之一的第十七届墨西哥国际海报双年展银奖。艺术创作也影响着我对 AI 硬件品牌与体验的思考。</p>
+    </div><div class="p-index">08</div></div>
+    <div class="media-wrap">
+      <div class="media-bar"><span class="lab">代表作 · 点击放大</span>
+        <button class="collapse-btn"><span class="ca">▾</span> 收起 / 展开</button></div>
+      <div class="strip-groups">
+        <div class="strip-group"><div class="strip poster-strip">${thumbs}</div></div>
+        <div class="strip-group">
+          <div class="group-head"><h4>展出现场</h4></div>
+          <div class="strip exhibit-strip">${exhibits}</div>
+        </div>
+      </div>
+    </div>
+    <div class="map-block">
+      <div class="mh"><h4>Exhibition Footprint · 参展与评审足迹</h4>
+        <p>作品展出、奖项与评审经历覆盖的区域，呈现视觉创作在不同文化语境中的外部验证。</p></div>
+      <div class="map-canvas"><img class="world" src="${A}map/world-outline.svg" alt="世界地图轮廓">${flags}</div>
+      <div class="map-key">${MARKERS.map(m=>`<span>${m.label}</span>`).join("")}</div>
+    </div>
+  </div>`;
 }
 
 function buildContact(){
@@ -695,6 +792,7 @@ function renderSlide(i){
   if(el.dataset.rendered) return;
   const s=DECK[i];
   if(s.type==="cover") el.innerHTML=buildCover();
+  else if(s.type==="visual") el.innerHTML=buildVisual();
   else if(s.type==="contact") el.innerHTML=buildContact();
   else el.innerHTML=buildProject(s);
   el.dataset.rendered="true";
@@ -707,7 +805,7 @@ let cur=0;
 const total=DECK.length;
 const progress=document.getElementById("progress");
 const sectionNav=document.getElementById("sectionNav");
-const navLabels=["首页","Home Pulse","AI 儿童创造力硬件","BLISSHABIT","脑机与 VR","Echo Guard","AR / VR / MR","交互装置","联系方式"];
+const navLabels=["首页","Home Pulse","AI 儿童创造力硬件","脑机与 VR","AR / VR / MR","Echo Guard","BLISSHABIT","交互装置","视觉艺术","联系方式"];
 const navDots=DECK.map((_,i)=>{
   const button=document.createElement("button");
   button.type="button";
@@ -822,9 +920,14 @@ let lbList=[], lbIdx=0;
 function collectMedia(slideEl){
   const s=DECK[+slideEl.dataset.i];
   let list=[];
+  if(s.type==="visual"){
+    VISUAL_POSTERS.forEach(m=>m.images.forEach((src,i)=>list.push({kind:"img",src,cap:m.cap+(m.images.length>1?` · ${i+1}/${m.images.length}`:"")})));
+    VISUAL_EXHIBITIONS.forEach(m=>list.push({kind:"img",src:m.src,cap:m.cap}));
+    return list;
+  }
   let groups = s.groups ? s.groups : [{images:s.media}];
   groups.forEach(g=>{
-    if(g.video){ list.push({kind:"embed",src:g.video.src,provider:g.video.provider,cap:g.name||"视频演示"}); }
+    if(g.video){ list.push({kind:g.video.type==="video-local"?"vlocal":"embed",src:g.video.src,provider:g.video.provider,cap:g.video.cap||g.name||"视频演示"}); }
     (g.images||[]).forEach(m=>{
       if(m.type==="video-local") list.push({kind:"vlocal",src:m.src,cap:m.cap||m.label});
       else if(m.type==="video-embed") list.push({kind:"embed",src:m.src,provider:m.provider,cap:m.cap});
@@ -841,7 +944,7 @@ stage.addEventListener("click",e=>{
   lbList=collectMedia(slideEl);
   const gi=+(t.dataset.g||0), mi=+(t.dataset.m||0);
   const s=DECK[+slideEl.dataset.i];
-  const target=flatIndex(s,gi,mi,t.classList.contains("gv"));
+  const target=s.type==="visual" ? mi : flatIndex(s,gi,mi,t.classList.contains("gv"));
   openLB(target);
 });
 
